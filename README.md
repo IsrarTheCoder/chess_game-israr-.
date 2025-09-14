@@ -1,1 +1,1 @@
-# chess_game-israr-.
+# Chess AI Mobile App with Kivy

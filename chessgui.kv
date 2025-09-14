@@ -1,0 +1,48 @@
+#:import Window kivy.core.window.Window
+#:import dp kivy.metrics.dp
+#:set DARK_MODE True
+
+<RootScreenManager>:
+    ChessGameScreen:
+
+<ChessGameScreen>:
+    name: "game"
+
+    canvas.before:
+        Color:
+            rgba: (0.1, 0.1, 0.1, 1) if DARK_MODE else (1, 1, 1, 1)
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(10)
+
+        Label:
+            text: "Chess AI"
+            font_size: '28sp'
+            bold: True
+            color: (1, 1, 1, 1) if DARK_MODE else (0, 0, 0, 1)
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        GridLayout:
+            id: board_grid
+            cols: 8
+            rows: 8
+            size_hint: None, None
+            size: dp(320), dp(320)
+            pos_hint: {"center_x": 0.5}
+
+        Button:
+            text: "Restart Game"
+            size_hint_y: None
+            height: dp(40)
+            on_release: app.restart_game()
+
+        Button:
+            text: "Toggle Theme (Edit DARK_MODE)"
+            size_hint_y: None
+            height: dp(40)
